@@ -156,8 +156,7 @@ status-history comment. Custom statuses are created by the `AddOrderStatuses` da
 * Each attempt increments `retry_count` and stamps `last_retry_at`.
 * When `retry_count` reaches the configured maximum (default **3**), the record becomes
   **`manual_action_required`** and the cron never touches it again.
-* **Manual retry** is available from the admin grid (row action / mass action) and CLI. If the limit is
-  already reached, the admin must use **Force Retry** to attempt again.
+* **Manual retry** is available from the admin grid (row action / mass action) and CLI. If the limit is already reached, the admin must use **Force Retry** to attempt again.
 
 ### Statuses
 
