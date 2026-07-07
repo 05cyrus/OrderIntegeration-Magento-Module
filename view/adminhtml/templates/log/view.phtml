@@ -1,0 +1,91 @@
+<?php
+/**
+ * Eighteentech_OrderIntegration — Integration log detail template.
+ *
+ * @var \Eighteentech\OrderIntegration\Block\Adminhtml\Log\View $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$log = $block->getLog();
+?>
+<?php if ($log === null): ?>
+    <div class="message message-error"><?= $escaper->escapeHtml(__('Integration log not found.')) ?></div>
+<?php else: ?>
+<div class="order-integration-log-view">
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Summary')) ?></span>
+        </div>
+        <table class="admin__table-secondary">
+            <tbody>
+                <tr><th><?= $escaper->escapeHtml(__('Log ID')) ?></th><td><?= (int) $log->getLogId() ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('API Type')) ?></th><td><?= $escaper->escapeHtml($block->getApiTypeLabel($log->getApiType())) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Status')) ?></th><td><?= $escaper->escapeHtml($block->getStatusLabel($log->getStatus())) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('External Order ID')) ?></th><td><?= $escaper->escapeHtml((string) $log->getExternalOrderId()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Magento Order ID')) ?></th><td><?= $escaper->escapeHtml((string) $log->getMagentoOrderId()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Increment ID')) ?></th><td><?= $escaper->escapeHtml((string) $log->getIncrementId()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Customer Email')) ?></th><td><?= $escaper->escapeHtml((string) $log->getCustomerEmail()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Mobile Number')) ?></th><td><?= $escaper->escapeHtml((string) $log->getMobileNumber()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Retry Count')) ?></th><td><?= (int) $log->getRetryCount() ?> / <?= (int) $log->getMaxRetryCount() ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Last Retry At')) ?></th><td><?= $escaper->escapeHtml((string) $log->getLastRetryAt()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Execution Time (s)')) ?></th><td><?= $escaper->escapeHtml((string) $log->getExecutionTime()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Created At')) ?></th><td><?= $escaper->escapeHtml((string) $log->getCreatedAt()) ?></td></tr>
+                <tr><th><?= $escaper->escapeHtml(__('Updated At')) ?></th><td><?= $escaper->escapeHtml((string) $log->getUpdatedAt()) ?></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <?php if ($log->getErrorMessage()): ?>
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Error')) ?></span>
+        </div>
+        <p><strong><?= $escaper->escapeHtml((string) $log->getErrorCode()) ?></strong></p>
+        <pre class="order-integration-json"><?= $escaper->escapeHtml((string) $log->getErrorMessage()) ?></pre>
+    </div>
+    <?php endif; ?>
+
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Request JSON')) ?></span>
+        </div>
+        <pre class="order-integration-json"><?= $escaper->escapeHtml($block->getPrettyJson($log->getRequestJson())) ?></pre>
+    </div>
+
+    <div class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Response JSON')) ?></span>
+        </div>
+        <pre class="order-integration-json"><?= $escaper->escapeHtml($block->getPrettyJson($log->getResponseJson())) ?></pre>
+    </div>
+
+    <div class="admin__page-section">
+        <p>
+            <a class="action-default" href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>">
+                <span><?= $escaper->escapeHtml(__('Back to Logs')) ?></span>
+            </a>
+            <?php if ($block->isRetryable()): ?>
+                &nbsp;
+                <a class="action-primary" href="<?= $escaper->escapeUrl($block->getRetryUrl()) ?>">
+                    <span><?= $escaper->escapeHtml(__('Retry')) ?></span>
+                </a>
+                &nbsp;
+                <a class="action-secondary" href="<?= $escaper->escapeUrl($block->getForceRetryUrl()) ?>"
+                   onclick="return window.confirm('<?= $escaper->escapeJs(__('Force a retry even though the retry limit may be reached?')) ?>');">
+                    <span><?= $escaper->escapeHtml(__('Force Retry')) ?></span>
+                </a>
+            <?php endif; ?>
+        </p>
+    </div>
+</div>
+<style>
+    .order-integration-json {
+        background: #f6f6f6;
+        border: 1px solid #e3e3e3;
+        padding: 12px;
+        max-height: 420px;
+        overflow: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+</style>
+<?php endif; ?>

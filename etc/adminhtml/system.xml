@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration system.xml
+ * Stores -> Configuration -> Integration -> Order Integration
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="eighteentech_integration" translate="label" sortOrder="410">
+            <label>Integration</label>
+        </tab>
+
+        <section id="order_integration" translate="label" type="text" sortOrder="10"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Order Integration</label>
+            <tab>eighteentech_integration</tab>
+            <resource>Eighteentech_OrderIntegration::config</resource>
+
+            <!-- General -->
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Master switch. When disabled, all integration endpoints return MODULE_DISABLED.</comment>
+                </field>
+                <field id="debug_logging" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Debug Logging</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Verbose logging to var/log/order_integration.log.</comment>
+                </field>
+            </group>
+
+            <!-- Customer mapping -->
+            <group id="customer" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Customer Mapping</label>
+                <field id="mobile_attribute" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mobile Customer Attribute Code</label>
+                    <comment>Customer attribute used for the Mobile-Number lookup. Default: mobile_number.</comment>
+                    <validate>required-entry validate-code</validate>
+                </field>
+                <field id="default_group" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Customer Group (New Customers)</label>
+                    <source_model>Magento\Customer\Model\Config\Source\Group</source_model>
+                    <comment>Group assigned to customers created by the integration.</comment>
+                </field>
+            </group>
+
+            <!-- Retry -->
+            <group id="retry" translate="label" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Retry (Re-push) Mechanism</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Retry Mechanism</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="max_retry_count" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Maximum Retry Count</label>
+                    <comment>Maximum automatic retries per failed request. Default: 3.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-50</validate>
+                </field>
+                <field id="interval_minutes" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Retry Interval (Minutes)</label>
+                    <comment>Minimum minutes between automatic retries of the same record. Default: 10.</comment>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="cron_enabled" translate="label comment" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Cron Retry</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="batch_size" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Batch Size</label>
+                    <comment>Records processed per cron run. Default: 50.</comment>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+            </group>
+
+            <!-- Logging / housekeeping -->
+            <group id="log" translate="label" type="text" sortOrder="40"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Logging and Housekeeping</label>
+                <field id="cleanup_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Log Cleanup Cron</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When enabled, old SUCCESS logs are pruned. Failures are always retained.</comment>
+                </field>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Success Log Retention (Days)</label>
+                    <comment>Default: 90.</comment>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="cleanup_enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <!-- Cron schedules -->
+            <group id="cron" translate="label" type="text" sortOrder="50"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Cron Schedules (Crontab Expressions)</label>
+                <field id="retry_creation_schedule" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Retry Order Creation Schedule</label>
+                    <comment>Cron expression. Default: */10 * * * *</comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="retry_status_schedule" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Retry Status/Invoice/Shipment/Tracking Schedule</label>
+                    <comment>Cron expression. Default: */10 * * * *</comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="cleanup_schedule" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Log Cleanup Schedule</label>
+                    <comment>Cron expression. Default: 0 3 * * *</comment>
+                    <validate>required-entry</validate>
+                </field>
+            </group>
+
+        </section>
+    </system>
+</config>

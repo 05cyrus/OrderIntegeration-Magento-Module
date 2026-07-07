@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration menu.xml — Order Integration admin menu.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Eighteentech_OrderIntegration::root"
+             title="Order Integration"
+             module="Eighteentech_OrderIntegration"
+             sortOrder="80"
+             resource="Eighteentech_OrderIntegration::logs"/>
+
+        <add id="Eighteentech_OrderIntegration::logs"
+             title="Order Integration Logs"
+             module="Eighteentech_OrderIntegration"
+             sortOrder="10"
+             parent="Eighteentech_OrderIntegration::root"
+             action="eighteentech_orderintegration/log/index"
+             resource="Eighteentech_OrderIntegration::logs"/>
+
+        <add id="Eighteentech_OrderIntegration::config_menu"
+             title="Configuration"
+             module="Eighteentech_OrderIntegration"
+             sortOrder="20"
+             parent="Eighteentech_OrderIntegration::root"
+             action="adminhtml/system_config/edit/section/order_integration"
+             resource="Eighteentech_OrderIntegration::config"/>
+    </menu>
+</config>

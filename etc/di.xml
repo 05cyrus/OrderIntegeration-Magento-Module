@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration di.xml
+ * Service-contract preferences, handler wiring, logger and CLI commands.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- ===== Service contract preferences ===== -->
+    <preference for="Eighteentech\OrderIntegration\Api\OrderManagementInterface"
+                type="Eighteentech\OrderIntegration\Model\Api\OrderManagement"/>
+    <preference for="Eighteentech\OrderIntegration\Api\OrderStatusManagementInterface"
+                type="Eighteentech\OrderIntegration\Model\Api\OrderStatusManagement"/>
+    <preference for="Eighteentech\OrderIntegration\Api\InvoiceManagementInterface"
+                type="Eighteentech\OrderIntegration\Model\Api\InvoiceManagement"/>
+    <preference for="Eighteentech\OrderIntegration\Api\ShipmentManagementInterface"
+                type="Eighteentech\OrderIntegration\Model\Api\ShipmentManagement"/>
+    <preference for="Eighteentech\OrderIntegration\Api\TrackingManagementInterface"
+                type="Eighteentech\OrderIntegration\Model\Api\TrackingManagement"/>
+    <preference for="Eighteentech\OrderIntegration\Api\IntegrationLogRepositoryInterface"
+                type="Eighteentech\OrderIntegration\Model\IntegrationLogRepository"/>
+
+    <!-- ===== Data interface preferences ===== -->
+    <preference for="Eighteentech\OrderIntegration\Api\Data\ResultInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\Result"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\OrderRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\OrderRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\OrderItemRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\OrderItemRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\CustomerRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\CustomerRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\AddressRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\AddressRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\OrderStatusRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\OrderStatusRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\InvoiceRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\InvoiceRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\InvoiceItemRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\InvoiceItemRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\ShipmentRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\ShipmentRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\ShipmentItemRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\ShipmentItemRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\TrackDataInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\TrackData"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\TrackingRequestInterface"
+                type="Eighteentech\OrderIntegration\Model\Data\TrackingRequest"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\IntegrationLogInterface"
+                type="Eighteentech\OrderIntegration\Model\IntegrationLog"/>
+    <preference for="Eighteentech\OrderIntegration\Api\Data\IntegrationLogSearchResultsInterface"
+                type="Eighteentech\OrderIntegration\Model\IntegrationLogSearchResults"/>
+
+    <!-- ===== Request processor: api_type -> handler map ===== -->
+    <type name="Eighteentech\OrderIntegration\Service\RequestProcessor">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="order_create" xsi:type="object">Eighteentech\OrderIntegration\Service\Handler\OrderCreationHandler</item>
+                <item name="order_status" xsi:type="object">Eighteentech\OrderIntegration\Service\Handler\OrderStatusHandler</item>
+                <item name="invoice_create" xsi:type="object">Eighteentech\OrderIntegration\Service\Handler\InvoiceHandler</item>
+                <item name="shipment_create" xsi:type="object">Eighteentech\OrderIntegration\Service\Handler\ShipmentHandler</item>
+                <item name="tracking_update" xsi:type="object">Eighteentech\OrderIntegration\Service\Handler\TrackingHandler</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Raw body capture: lazy REST request so CLI/cron never construct it eagerly -->
+    <type name="Eighteentech\OrderIntegration\Service\RawRequestProvider">
+        <arguments>
+            <argument name="request" xsi:type="object">Magento\Framework\Webapi\Rest\Request\Proxy</argument>
+        </arguments>
+    </type>
+
+    <!-- ===== Logger ===== -->
+    <type name="Eighteentech\OrderIntegration\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="Eighteentech\OrderIntegration\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">order_integration</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Eighteentech\OrderIntegration\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- ===== CLI commands ===== -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="eighteentech_order_integration_retry" xsi:type="object">Eighteentech\OrderIntegration\Console\Command\RetryCommand</item>
+                <item name="eighteentech_order_integration_cleanup" xsi:type="object">Eighteentech\OrderIntegration\Console\Command\CleanupCommand</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- ===== Admin grid data source =====
+         Registered in GLOBAL scope on purpose: the CollectionFactory "collections"
+         array must merge with core's entries. An area-scoped (adminhtml) array
+         argument would REPLACE the global array and break every other grid. -->
+    <type name="Eighteentech\OrderIntegration\Model\ResourceModel\IntegrationLog\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">eighteentech_order_integration_log</argument>
+            <argument name="resourceModel" xsi:type="string">Eighteentech\OrderIntegration\Model\ResourceModel\IntegrationLog</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="eighteentech_order_integration_log_listing_data_source" xsi:type="string">
+                    Eighteentech\OrderIntegration\Model\ResourceModel\IntegrationLog\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

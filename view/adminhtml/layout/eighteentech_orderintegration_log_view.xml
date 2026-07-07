@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration — Log detail layout.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Eighteentech\OrderIntegration\Block\Adminhtml\Log\View"
+                   name="eighteentech_orderintegration_log_view"
+                   template="Eighteentech_OrderIntegration::log/view.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

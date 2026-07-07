@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration crontab.xml
+ * Schedules are configurable via Stores > Configuration > Integration > Order Integration.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="eighteentech_order_integration_retry_creation"
+             instance="Eighteentech\OrderIntegration\Cron\RetryOrderCreation"
+             method="execute">
+            <schedule>*/10 * * * *</schedule>
+            <config_path>order_integration/cron/retry_creation_schedule</config_path>
+        </job>
+        <job name="eighteentech_order_integration_retry_status"
+             instance="Eighteentech\OrderIntegration\Cron\RetryOrderStatus"
+             method="execute">
+            <schedule>*/10 * * * *</schedule>
+            <config_path>order_integration/cron/retry_status_schedule</config_path>
+        </job>
+        <job name="eighteentech_order_integration_log_cleanup"
+             instance="Eighteentech\OrderIntegration\Cron\LogCleanup"
+             method="execute">
+            <schedule>0 3 * * *</schedule>
+            <config_path>order_integration/cron/cleanup_schedule</config_path>
+        </job>
+    </group>
+</config>

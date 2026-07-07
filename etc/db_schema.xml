@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration db_schema.xml
+ * Declarative schema for the integration request/response log.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="eighteentech_order_integration_log" resource="default" engine="innodb"
+           comment="Eighteentech Order Integration — request/response log and retry queue">
+
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true"
+                comment="Log ID"/>
+        <column xsi:type="varchar" name="api_type" length="40" nullable="false"
+                comment="API Type (order_create, order_status, invoice_create, shipment_create, tracking_update)"/>
+        <column xsi:type="varchar" name="external_order_id" length="191" nullable="true"
+                comment="External Order ID (idempotency key)"/>
+        <column xsi:type="int" name="magento_order_id" unsigned="true" nullable="true"
+                comment="Magento Order Entity ID"/>
+        <column xsi:type="varchar" name="increment_id" length="50" nullable="true"
+                comment="Magento Order Increment ID"/>
+        <column xsi:type="varchar" name="customer_email" length="255" nullable="true"
+                comment="Customer Email"/>
+        <column xsi:type="varchar" name="mobile_number" length="32" nullable="true"
+                comment="Customer Mobile Number"/>
+        <column xsi:type="mediumtext" name="request_json" nullable="true"
+                comment="Raw request payload (JSON) as received"/>
+        <column xsi:type="mediumtext" name="response_json" nullable="true"
+                comment="Generated response payload (JSON)"/>
+        <column xsi:type="varchar" name="status" length="40" nullable="false" default="pending"
+                comment="Processing status (pending, processing, success, failed, retrying, retry_exhausted, manual_action_required)"/>
+        <column xsi:type="varchar" name="error_code" length="64" nullable="true"
+                comment="Machine error code on failure"/>
+        <column xsi:type="text" name="error_message" nullable="true"
+                comment="Human-readable error message on failure"/>
+        <column xsi:type="int" name="retry_count" unsigned="true" nullable="false" default="0"
+                comment="Number of retries already attempted"/>
+        <column xsi:type="int" name="max_retry_count" unsigned="true" nullable="false" default="3"
+                comment="Maximum retry count for this record"/>
+        <column xsi:type="decimal" name="execution_time" scale="4" precision="12" nullable="true"
+                comment="Execution time in seconds for the last attempt"/>
+        <column xsi:type="datetime" name="request_time" nullable="true"
+                comment="Timestamp the request handling started"/>
+        <column xsi:type="datetime" name="response_time" nullable="true"
+                comment="Timestamp the response was produced"/>
+        <column xsi:type="datetime" name="last_retry_at" nullable="true"
+                comment="Timestamp of the most recent retry attempt"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="true" comment="Updated At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+
+        <index referenceId="EIGHTEENTECH_ORDER_INTEGRATION_LOG_EXTERNAL_ORDER_ID" indexType="btree">
+            <column name="external_order_id"/>
+        </index>
+        <index referenceId="EIGHTEENTECH_ORDER_INTEGRATION_LOG_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="EIGHTEENTECH_ORDER_INTEGRATION_LOG_API_TYPE" indexType="btree">
+            <column name="api_type"/>
+        </index>
+        <index referenceId="EIGHTEENTECH_ORDER_INTEGRATION_LOG_MAGENTO_ORDER_ID" indexType="btree">
+            <column name="magento_order_id"/>
+        </index>
+        <index referenceId="EIGHTEENTECH_ORDER_INTEGRATION_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+        <index referenceId="EIGHTEENTECH_ORDER_INTEGRATION_LOG_STATUS_API_TYPE" indexType="btree">
+            <column name="status"/>
+            <column name="api_type"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,37 @@
+{
+    "eighteentech_order_integration_log": {
+        "column": {
+            "log_id": true,
+            "api_type": true,
+            "external_order_id": true,
+            "magento_order_id": true,
+            "increment_id": true,
+            "customer_email": true,
+            "mobile_number": true,
+            "request_json": true,
+            "response_json": true,
+            "status": true,
+            "error_code": true,
+            "error_message": true,
+            "retry_count": true,
+            "max_retry_count": true,
+            "execution_time": true,
+            "request_time": true,
+            "response_time": true,
+            "last_retry_at": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "EIGHTEENTECH_ORDER_INTEGRATION_LOG_EXTERNAL_ORDER_ID": true,
+            "EIGHTEENTECH_ORDER_INTEGRATION_LOG_STATUS": true,
+            "EIGHTEENTECH_ORDER_INTEGRATION_LOG_API_TYPE": true,
+            "EIGHTEENTECH_ORDER_INTEGRATION_LOG_MAGENTO_ORDER_ID": true,
+            "EIGHTEENTECH_ORDER_INTEGRATION_LOG_CREATED_AT": true,
+            "EIGHTEENTECH_ORDER_INTEGRATION_LOG_STATUS_API_TYPE": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

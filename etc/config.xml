@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration config.xml — defaults for every system.xml field.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <order_integration>
+            <general>
+                <enabled>0</enabled>
+                <debug_logging>0</debug_logging>
+            </general>
+            <customer>
+                <mobile_attribute>mobile_number</mobile_attribute>
+                <default_group>1</default_group>
+            </customer>
+            <retry>
+                <enabled>1</enabled>
+                <max_retry_count>3</max_retry_count>
+                <interval_minutes>10</interval_minutes>
+                <cron_enabled>1</cron_enabled>
+                <batch_size>50</batch_size>
+            </retry>
+            <log>
+                <cleanup_enabled>0</cleanup_enabled>
+                <retention_days>90</retention_days>
+            </log>
+            <cron>
+                <retry_creation_schedule>*/10 * * * *</retry_creation_schedule>
+                <retry_status_schedule>*/10 * * * *</retry_status_schedule>
+                <cleanup_schedule>0 3 * * *</cleanup_schedule>
+            </cron>
+        </order_integration>
+    </default>
+</config>

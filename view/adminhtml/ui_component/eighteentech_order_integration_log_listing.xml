@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration — Order Integration Logs grid.
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">eighteentech_order_integration_log_listing.eighteentech_order_integration_log_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>eighteentech_order_integration_log_columns</spinner>
+        <deps>
+            <dep>eighteentech_order_integration_log_listing.eighteentech_order_integration_log_listing_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="eighteentech_order_integration_log_listing_data_source"
+                component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">log_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Eighteentech_OrderIntegration::logs</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="eighteentech_order_integration_log_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>log_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction">
+            <action name="retry">
+                <settings>
+                    <confirm>
+                        <message translate="true">Re-push the selected request(s) now? The retry count will be incremented.</message>
+                        <title translate="true">Retry Selected</title>
+                    </confirm>
+                    <url path="eighteentech_orderintegration/log/massRetry"/>
+                    <type>retry</type>
+                    <label translate="true">Retry Selected</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+        <exportButton name="export_button">
+            <settings>
+                <selectProvider>eighteentech_order_integration_log_listing.eighteentech_order_integration_log_listing.eighteentech_order_integration_log_columns.ids</selectProvider>
+            </settings>
+        </exportButton>
+    </listingToolbar>
+
+    <columns name="eighteentech_order_integration_log_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>log_id</indexField>
+            </settings>
+        </selectionsColumn>
+
+        <column name="log_id">
+            <settings>
+                <filter>textRange</filter>
+                <sorting>desc</sorting>
+                <label translate="true">Log ID</label>
+            </settings>
+        </column>
+
+        <column name="external_order_id">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">External Order ID</label>
+            </settings>
+        </column>
+
+        <column name="magento_order_id">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Magento Order ID</label>
+            </settings>
+        </column>
+
+        <column name="increment_id">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Increment ID</label>
+            </settings>
+        </column>
+
+        <column name="api_type" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Eighteentech\OrderIntegration\Model\Config\Source\ApiTypeOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">API Type</label>
+            </settings>
+        </column>
+
+        <column name="status" component="Magento_Ui/js/grid/columns/select">
+            <settings>
+                <options class="Eighteentech\OrderIntegration\Model\Config\Source\LogStatusOptions"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+
+        <column name="retry_count">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Retry Count</label>
+            </settings>
+        </column>
+
+        <column name="max_retry_count">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Max Retry</label>
+            </settings>
+        </column>
+
+        <column name="last_retry_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Last Retry At</label>
+            </settings>
+        </column>
+
+        <column name="customer_email">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Customer Email</label>
+            </settings>
+        </column>
+
+        <column name="error_message">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Error Message</label>
+            </settings>
+        </column>
+
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Created At</label>
+            </settings>
+        </column>
+
+        <column name="updated_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Updated At</label>
+            </settings>
+        </column>
+
+        <actionsColumn name="actions" class="Eighteentech\OrderIntegration\Ui\Component\Listing\Column\LogActions">
+            <settings>
+                <indexField>log_id</indexField>
+                <resizeEnabled>false</resizeEnabled>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

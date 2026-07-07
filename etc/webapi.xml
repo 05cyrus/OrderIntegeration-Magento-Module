@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Eighteentech_OrderIntegration webapi.xml
+ * Secured REST endpoints. Every route requires a granted ACL resource, enforced
+ * against the caller's integration access token (Bearer auth, HTTPS only).
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+
+    <route url="/V1/integration/order/create" method="POST">
+        <service class="Eighteentech\OrderIntegration\Api\OrderManagementInterface" method="createOrder"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::order_create"/>
+        </resources>
+    </route>
+
+    <route url="/V1/integration/order/status" method="POST">
+        <service class="Eighteentech\OrderIntegration\Api\OrderStatusManagementInterface" method="updateStatus"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::order_status"/>
+        </resources>
+    </route>
+
+    <route url="/V1/integration/order/invoice" method="POST">
+        <service class="Eighteentech\OrderIntegration\Api\InvoiceManagementInterface" method="createInvoice"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::invoice_create"/>
+        </resources>
+    </route>
+
+    <route url="/V1/integration/order/shipment" method="POST">
+        <service class="Eighteentech\OrderIntegration\Api\ShipmentManagementInterface" method="createShipment"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::shipment_create"/>
+        </resources>
+    </route>
+
+    <route url="/V1/integration/order/tracking" method="POST">
+        <service class="Eighteentech\OrderIntegration\Api\TrackingManagementInterface" method="updateTracking"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::tracking_update"/>
+        </resources>
+    </route>
+
+    <route url="/V1/integration/logs/:logId" method="GET">
+        <service class="Eighteentech\OrderIntegration\Api\IntegrationLogRepositoryInterface" method="getById"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::log_view"/>
+        </resources>
+    </route>
+
+    <route url="/V1/integration/logs" method="GET">
+        <service class="Eighteentech\OrderIntegration\Api\IntegrationLogRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="Eighteentech_OrderIntegration::log_view"/>
+        </resources>
+    </route>
+
+</routes>

@@ -1,0 +1,38 @@
+{
+    "name": "eighteentech/magento2-order-integration",
+    "description": "Secure REST integration module for Adobe Commerce — external order creation, full order lifecycle status updates, invoice/shipment/tracking, idempotent processing, request/response logging and configurable retry (re-push).",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": ">=103.0",
+        "magento/module-customer": "*",
+        "magento/module-sales": "*",
+        "magento/module-sales-rule": "*",
+        "magento/module-catalog": "*",
+        "magento/module-catalog-inventory": "*",
+        "magento/module-quote": "*",
+        "magento/module-store": "*",
+        "magento/module-config": "*",
+        "magento/module-backend": "*",
+        "magento/module-integration": "*",
+        "magento/module-authorization": "*",
+        "magento/module-ui": "*",
+        "magento/module-cron": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Eighteentech\\OrderIntegration\\": ""
+        }
+    },
+    "extra": {
+        "map": [
+            ["*", "Eighteentech/OrderIntegration"]
+        ]
+    }
+}
